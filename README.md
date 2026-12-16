@@ -15,10 +15,10 @@
       <a href="https://github.com/0x44616D69616E/Umbra/releases/download/v0.2.5/Umbra-v0.2.5.apk"><strong>Download Umbra v0.2.5 APK</strong></a>
     </td>
     <td align="center" width="50%">
-      <a href="https://github.com/0x44616D69616E/Hush"><img src="https://raw.githubusercontent.com/0x44616D69616E/Hush/v0.3.0/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Hush icon" /></a><br />
+      <a href="https://github.com/0x44616D69616E/Hush"><img src="https://raw.githubusercontent.com/0x44616D69616E/Hush/v0.3.2/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Hush icon" /></a><br />
       <strong><a href="https://github.com/0x44616D69616E/Hush">Hush</a></strong><br />
       Private messaging<br />
-      <a href="https://github.com/0x44616D69616E/Hush/releases/download/v0.3.0/Hush-v0.3.0.apk"><strong>Download Hush v0.3.0 APK</strong></a>
+      <a href="https://github.com/0x44616D69616E/Hush/releases/download/v0.3.2/Hush-v0.3.2.apk"><strong>Download Hush v0.3.2 APK</strong></a>
     </td>
   </tr>
   <tr>
@@ -29,10 +29,10 @@
       <a href="https://github.com/0x44616D69616E/Veil/releases/download/v0.2.4/Veil-v0.2.4.apk"><strong>Download Veil v0.2.4 APK</strong></a>
     </td>
     <td align="center" width="50%">
-      <a href="https://github.com/0x44616D69616E/Shadowboard"><img src="https://raw.githubusercontent.com/0x44616D69616E/Shadowboard/v0.3.15/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Shadowboard icon" /></a><br />
+      <a href="https://github.com/0x44616D69616E/Shadowboard"><img src="https://raw.githubusercontent.com/0x44616D69616E/Shadowboard/v0.3.16/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="112" alt="Shadowboard icon" /></a><br />
       <strong><a href="https://github.com/0x44616D69616E/Shadowboard">Shadowboard</a></strong><br />
       Peer-to-peer chess<br />
-      <a href="https://github.com/0x44616D69616E/Shadowboard/releases/download/v0.3.15/Shadowboard-v0.3.15.apk"><strong>Download Shadowboard v0.3.15 APK</strong></a>
+      <a href="https://github.com/0x44616D69616E/Shadowboard/releases/download/v0.3.16/Shadowboard-v0.3.16.apk"><strong>Download Shadowboard v0.3.16 APK</strong></a>
     </td>
   </tr>
 </table>
