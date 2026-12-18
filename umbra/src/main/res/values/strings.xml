@@ -1,0 +1,4 @@
+<resources>
+    <string name="permission_label">Use the Umbra router</string>
+    <string name="permission_description">Lets i2p-android suite apps query router status and verify router connections.</string>
+</resources>

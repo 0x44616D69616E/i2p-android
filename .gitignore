@@ -1,0 +1,23 @@
+# Build output
+build/
+.gradle/
+.kotlin/
+dist/
+*.apk
+*.aab
+*.idsig
+
+# Local configuration
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing material never belongs in the repository
+*.jks
+*.keystore
+*.p12
+
+# Fetched and verified by tools/prepare-router.sh
+router-binary/src/main/jniLibs/
+router-binary/src/main/assets/
