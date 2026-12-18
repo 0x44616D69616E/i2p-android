@@ -178,23 +178,52 @@ class ProtocolTest {
         }
     }
 
+    /** A destination laid out the way i2pd creates one: one random block repeated as padding, Ed25519 key, key certificate. */
+    private fun i2pdDestination(seed: Long): String {
+        val random = java.util.Random(seed)
+        val block = ByteArray(32).also(random::nextBytes)
+        val out = java.io.ByteArrayOutputStream()
+        repeat(8) { out.write(block) }
+        repeat(3) { out.write(block) }
+        out.write(ByteArray(32).also(random::nextBytes))
+        out.write(byteArrayOf(5, 0, 4, 0, 7, 0, 4))
+        return Encoding.i2pBase64Encode(out.toByteArray())
+    }
+
     @Test
     fun invitationAndSafetyNumber() {
-        val pub = ByteArray(391).also { java.util.Random(1).nextBytes(it); it[385] = 0; it[386] = 4 }
-        val destination = Encoding.i2pBase64Encode(pub)
         val pin = "ab".repeat(32)
-        val invitation = Invitation(pin, destination)
-        assertEquals(invitation, Invitation.parse(invitation.encode()))
-        assertTrue(invitation.encode().startsWith("hush:"))
+        val compact = Invitation(pin, i2pdDestination(7))
+        val code = compact.encode()
+        assertEquals(compact, Invitation.parse(code))
+        assertTrue(code.startsWith("HUSH:"))
+        assertTrue("QR alphanumeric mode needs uppercase Base32", code.matches(Regex("HUSH:[A-Z2-7]+")))
+        assertTrue("Repeated padding should compress: ${code.length}", code.length < 220)
+        assertEquals(compact, Invitation.parse("  " + code.lowercase() + "\n"))
+
+        val random = ByteArray(391).also { java.util.Random(1).nextBytes(it); it[385] = 0; it[386] = 4 }
+        val plain = Invitation(pin, Encoding.i2pBase64Encode(random))
+        assertEquals(plain, Invitation.parse(plain.encode()))
+
         val a = "11".repeat(32)
         val b = "22".repeat(32)
         assertEquals(SafetyNumber.of(a, b), SafetyNumber.of(b, a))
         assertNotEquals(SafetyNumber.of(a, b), SafetyNumber.of(a, "33".repeat(32)))
         assertEquals(12, SafetyNumber.of(a, b).split(' ').size)
-        for (bad in listOf("hush:", "hush:AAAA", "other:" + invitation.encode().removePrefix("hush:"))) {
+
+        val bomb = run {
+            val deflater = java.util.zip.Deflater(9)
+            deflater.setInput(ByteArray(100_000))
+            deflater.finish()
+            val buf = ByteArray(4096)
+            buf.copyOf(deflater.deflate(buf)).also { deflater.end() }
+        }
+        val bombCode = "HUSH:" + Encoding.base32(byteArrayOf(3) + ByteArray(32) { 0x11 } + byteArrayOf(1) + bomb).uppercase()
+        val truncated = code.dropLast(8)
+        for (bad in listOf("HUSH:", "HUSH:AAAA", "OTHER:" + code.removePrefix("HUSH:"), code.replace('A', '0'), truncated, bombCode, "hush:" + "q".repeat(3100))) {
             try {
                 Invitation.parse(bad)
-                fail("Invalid invitation accepted: $bad")
+                fail("Invalid invitation accepted: ${bad.take(40)}")
             } catch (e: IllegalArgumentException) {
             }
         }

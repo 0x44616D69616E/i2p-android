@@ -11,8 +11,10 @@ Each device also has one persistent I2P destination (Ed25519 signatures), create
 An invitation carries both:
 
 ```
-hush:<base64url( 0x02 ‖ pin[32] ‖ destination[≥387] )>
+HUSH:<base32( 0x03 ‖ pin[32] ‖ form[1] ‖ body )>
 ```
+
+Base32 is the RFC 4648 alphabet, uppercase, without padding, so the QR code can use its compact alphanumeric mode; parsing ignores case. `form` is `0x01` when `body` is the zlib-compressed destination and `0x00` when it is the raw destination; the encoder compresses only when that is smaller. i2pd fills a destination's padding with one repeated random block, so a typical 391-byte destination compresses to under 100 bytes and the whole invitation fits a version 8 QR code. The decoder inflates at most 1536 bytes, rejects truncated or trailing data, and validates the destination structure.
 
 Two people become contacts when each has scanned or pasted the other's invitation. The **safety number** is derived from SHA-512 over a fixed label and both pins in sorted order, shown as twelve groups of five digits. Both devices display the same number; compare it in person.
 

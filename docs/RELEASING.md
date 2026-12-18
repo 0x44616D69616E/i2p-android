@@ -7,7 +7,7 @@ The commands below work in Bash and Fish. Official releases are signed with the 
 1. **Set the version.** Updates `version.properties` and every download link in the READMEs.
 
    ```
-   bash -ec 'cd "$HOME/i2p-android"; tools/set-version.sh 1.0.1'
+   bash -ec 'cd "$HOME/i2p-android-development/i2p-android"; tools/set-version.sh 1.0.1'
    ```
 
 2. **Describe the release** in a new `## 1.0.1` section at the top of `CHANGELOG.md`.
@@ -15,7 +15,7 @@ The commands below work in Bash and Fish. Official releases are signed with the 
 3. **Build and sign.**
 
    ```
-   bash -ec 'cd "$HOME/i2p-android"; tools/build.sh'
+   bash -ec 'cd "$HOME/i2p-android-development/i2p-android"; tools/build.sh'
    ```
 
    The script asks for the signing password, refuses any certificate other than the pinned one, checks each APK's package, `versionName` and `versionCode`, and copies the APKs and checksum files to Downloads.
@@ -25,7 +25,7 @@ The commands below work in Bash and Fish. Official releases are signed with the 
 5. **Push the source and tag.**
 
    ```
-   bash -ec 'cd "$HOME/i2p-android"; tools/publish.sh'
+   bash -ec 'cd "$HOME/i2p-android-development/i2p-android"; tools/publish.sh'
    ```
 
    Preflight stops if the branch differs from upstream, the tag already exists locally or on GitHub, the changelog or README links are missing, staged files include signing material or APKs, or `git diff --cached --check` reports whitespace errors. It then shows the staged change summary and asks before it commits, pushes `main`, creates the annotated tag and pushes the tag. It writes `release-notes-v1.0.1.md` to Downloads. Pushing uses your normal Git credentials.
@@ -37,7 +37,7 @@ The commands below work in Bash and Fish. Official releases are signed with the 
 7. **Verify the published files.**
 
    ```
-   bash -ec 'cd "$HOME/i2p-android"; tools/verify-release.sh'
+   bash -ec 'cd "$HOME/i2p-android-development/i2p-android"; tools/verify-release.sh'
    ```
 
    Downloads every published APK, checks that it is signed with the official certificate and identical to your local copy, and checks the checksum file.

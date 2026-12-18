@@ -11,13 +11,13 @@
       <img src="umbra/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="" /><br />
       <strong><a href="umbra/README.md">Umbra</a></strong><br />
       I2P router and VPN guard<br />
-      <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.0/Umbra-v1.0.0.apk"><strong>Download Umbra v1.0.0</strong></a>
+      <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.1/Umbra-v1.0.1.apk"><strong>Download Umbra v1.0.1</strong></a>
     </td>
     <td align="center" width="50%">
       <img src="hush/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="" /><br />
       <strong><a href="hush/README.md">Hush</a></strong><br />
       End-to-end encrypted messaging<br />
-      <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.0/Hush-v1.0.0.apk"><strong>Download Hush v1.0.0</strong></a>
+      <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.1/Hush-v1.0.1.apk"><strong>Download Hush v1.0.1</strong></a>
     </td>
   </tr>
   <tr>
@@ -25,21 +25,21 @@
       <img src="veil/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="" /><br />
       <strong><a href="veil/README.md">Veil</a></strong><br />
       Private browsing for I2P sites<br />
-      <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.0/Veil-v1.0.0.apk"><strong>Download Veil v1.0.0</strong></a><br />
-      <sub>For most phones. Older 32-bit phones: <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.0/Veil-v1.0.0-armeabi-v7a.apk">armeabi-v7a</a></sub>
+      <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.1/Veil-v1.0.1.apk"><strong>Download Veil v1.0.1</strong></a><br />
+      <sub>For most phones. Older 32-bit phones: <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.1/Veil-v1.0.1-armeabi-v7a.apk">armeabi-v7a</a></sub>
     </td>
     <td align="center" width="50%">
       <img src="shadowboard/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="" /><br />
       <strong><a href="shadowboard/README.md">Shadowboard</a></strong><br />
       Peer-to-peer chess<br />
-      <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.0/Shadowboard-v1.0.0.apk"><strong>Download Shadowboard v1.0.0</strong></a>
+      <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.1/Shadowboard-v1.0.1.apk"><strong>Download Shadowboard v1.0.1</strong></a>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.0/SHA256SUMS-v1.0.0.txt">SHA-256 checksums</a> ·
-  <a href="https://github.com/0x44616D69616E/i2p-android/releases/tag/v1.0.0">Release notes</a> ·
+  <a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.1/SHA256SUMS-v1.0.1.txt">SHA-256 checksums</a> ·
+  <a href="https://github.com/0x44616D69616E/i2p-android/releases/tag/v1.0.1">Release notes</a> ·
   <a href="https://github.com/0x44616D69616E/i2p-android/releases">All releases</a>
 </p>
 <!-- downloads:end -->
@@ -62,8 +62,8 @@ Install Umbra and the apps you want. Hush and Shadowboard can also run their own
 |---|---|---|---|---|
 | Needs Umbra | — | Optional | Required | Optional |
 | Built-in router | Yes | Yes | No | Yes |
-| Post-quantum | Hybrid ML-KEM leasesets | Hybrid ML-KEM end-to-end + leasesets | Hybrid ML-KEM TLS | Hybrid ML-KEM leasesets |
-| Camera | — | QR contacts | — | QR invitations |
+| Post-quantum | Hybrid ML-KEM leasesets | Hybrid ML-KEM end-to-end + leasesets | Hybrid ML-KEM leasesets via Umbra, plus hybrid TLS where sites offer it | Hybrid ML-KEM leasesets |
+| Camera | — | Only when you scan a contact's QR code | — | Only when you scan an invitation |
 
 ## Security at a glance
 

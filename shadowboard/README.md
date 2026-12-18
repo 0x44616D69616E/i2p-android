@@ -5,7 +5,7 @@
 </div>
 
 <!-- downloads:start -->
-<p align="center"><a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.0/Shadowboard-v1.0.0.apk"><strong>Download Shadowboard v1.0.0</strong></a></p>
+<p align="center"><a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.1/Shadowboard-v1.0.1.apk"><strong>Download Shadowboard v1.0.1</strong></a></p>
 <!-- downloads:end -->
 
 Play chess with one other person without accounts or game servers. Moves travel directly between your phones inside the I2P network.
@@ -27,7 +27,9 @@ An invitation works once. Anyone who sees it before your opponent joins can take
 
 ## Games
 
-Finished games can be saved to the library on your phone or copied as PGN. Tap any move to step back through the game.
+Finished games can be saved to the **Library** on your phone or copied as PGN. Tap any move to step back through the game.
+
+The board comes in three styles, chosen under **Settings › Board**: Neon (the default), Moss and Slate.
 
 ## Fair play
 

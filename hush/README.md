@@ -5,7 +5,7 @@
 </div>
 
 <!-- downloads:start -->
-<p align="center"><a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.0/Hush-v1.0.0.apk"><strong>Download Hush v1.0.0</strong></a></p>
+<p align="center"><a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.1/Hush-v1.0.1.apk"><strong>Download Hush v1.0.1</strong></a></p>
 <!-- downloads:end -->
 
 Hush sends messages directly between two phones inside the I2P network. There are no accounts, no phone numbers and no servers.
@@ -33,7 +33,7 @@ Deleting a conversation destroys its encryption key, so anything left of it in t
 |---|---|
 | **Umbra** (recommended) | Shares one router with the other suite apps and adds the VPN guard. |
 | **Built-in router** | Umbra is not installed. Hush runs its own router; it uses more battery and has no VPN guard. |
-| **External SAM bridge** | You run another I2P router on the device and know what you are doing. |
+| **External SAM** | You run another I2P router on this device yourself. Hush cannot verify it, so this is for advanced use. |
 
 ## Good to know
 

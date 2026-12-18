@@ -62,6 +62,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.bouncycastle.pkix)
     if (screenshots) testImplementation(libs.robolectric)
+    if (screenshots) testImplementation(libs.zxing)
 }
 
 if (screenshots) {

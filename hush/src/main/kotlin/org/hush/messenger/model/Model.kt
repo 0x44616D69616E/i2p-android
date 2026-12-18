@@ -2,9 +2,14 @@ package org.hush.messenger.model
 
 import org.i2pandroid.core.Encoding
 import org.i2pandroid.core.sam.SamCodec
+import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 import java.security.MessageDigest
+import java.util.Locale
 import java.util.UUID
+import java.util.zip.DataFormatException
+import java.util.zip.Deflater
+import java.util.zip.Inflater
 
 /** How long messages in a conversation are kept. Fixed when the conversation is created. */
 data class Retention(val seconds: Long, val onRead: Boolean, val shared: Boolean) {
@@ -52,8 +57,10 @@ data class Retention(val seconds: Long, val onRead: Boolean, val shared: Boolean
 }
 
 /**
- * A contact invitation: protocol version, TLS identity pin and I2P destination,
- * encoded as `hush:` followed by unpadded Base64url.
+ * A contact invitation: format version, TLS identity pin and I2P destination. The destination is
+ * zlib-compressed when that makes it smaller (its padding is usually one repeated block), and the
+ * whole invitation is written as `HUSH:` followed by uppercase Base32, so a QR code can use its
+ * compact alphanumeric mode.
  */
 data class Invitation(val pin: String, val destination: String) {
     init {
@@ -63,29 +70,85 @@ data class Invitation(val pin: String, val destination: String) {
 
     fun encode(): String {
         val dest = Encoding.i2pBase64Decode(destination)
-        val buffer = ByteBuffer.allocate(1 + 32 + dest.size)
-        buffer.put(VERSION.toByte()).put(Encoding.unhex(pin)).put(dest)
-        return PREFIX + Encoding.base64Url(buffer.array())
+        val packed = compress(dest)
+        val compressed = packed.size < dest.size
+        val body = if (compressed) packed else dest
+        val buffer = ByteBuffer.allocate(2 + 32 + body.size)
+        buffer.put(VERSION.toByte()).put(Encoding.unhex(pin)).put(if (compressed) COMPRESSED else RAW).put(body)
+        return PREFIX + Encoding.base32(buffer.array()).uppercase(Locale.ROOT)
     }
 
     companion object {
-        const val PREFIX = "hush:"
-        private const val VERSION = 2
+        const val PREFIX = "HUSH:"
+        private const val VERSION = 3
+        private const val RAW: Byte = 0
+        private const val COMPRESSED: Byte = 1
+        private const val MAX_DESTINATION = 1536
         private val PIN = Regex("[0-9a-f]{64}")
+        private val BODY = Regex("[A-Za-z2-7]+")
 
         fun parse(text: String): Invitation {
             val value = text.trim()
-            require(value.length <= 3000 && value.startsWith(PREFIX)) { "This is not a Hush invitation" }
+            require(value.length in 6..3000 && value.startsWith(PREFIX, ignoreCase = true)) { "This is not a Hush invitation" }
+            val payload = value.substring(PREFIX.length)
+            require(BODY.matches(payload)) { "The invitation is damaged" }
             val bytes = try {
-                Encoding.base64UrlDecode(value.removePrefix(PREFIX))
+                Encoding.base32Decode(payload)
             } catch (e: IllegalArgumentException) {
                 throw IllegalArgumentException("The invitation is damaged")
             }
-            require(bytes.size > 33 + 387) { "The invitation is damaged" }
+            require(bytes.size > 34) { "The invitation is damaged" }
             require(bytes[0].toInt() == VERSION) { "This invitation is from an incompatible version of Hush" }
             val pin = Encoding.hex(bytes.copyOfRange(1, 33))
-            val destination = Encoding.i2pBase64Encode(bytes.copyOfRange(33, bytes.size))
-            return Invitation(pin, destination)
+            val body = bytes.copyOfRange(34, bytes.size)
+            val dest = when (bytes[33]) {
+                RAW -> body
+                COMPRESSED -> decompress(body)
+                else -> throw IllegalArgumentException("The invitation is damaged")
+            }
+            require(dest.size in 387..MAX_DESTINATION) { "The invitation is damaged" }
+            return try {
+                Invitation(pin, Encoding.i2pBase64Encode(dest))
+            } catch (e: IllegalArgumentException) {
+                throw IllegalArgumentException("The invitation is damaged")
+            }
+        }
+
+        private fun compress(data: ByteArray): ByteArray {
+            val deflater = Deflater(Deflater.BEST_COMPRESSION)
+            try {
+                deflater.setInput(data)
+                deflater.finish()
+                val out = ByteArrayOutputStream()
+                val chunk = ByteArray(512)
+                while (!deflater.finished()) out.write(chunk, 0, deflater.deflate(chunk))
+                return out.toByteArray()
+            } finally {
+                deflater.end()
+            }
+        }
+
+        /** Inflates at most [MAX_DESTINATION] bytes, rejecting anything larger, truncated or followed by extra data. */
+        private fun decompress(data: ByteArray): ByteArray {
+            val inflater = Inflater()
+            try {
+                inflater.setInput(data)
+                val out = ByteArray(MAX_DESTINATION + 1)
+                var size = 0
+                while (!inflater.finished() && size < out.size) {
+                    val n = try {
+                        inflater.inflate(out, size, out.size - size)
+                    } catch (e: DataFormatException) {
+                        throw IllegalArgumentException("The invitation is damaged")
+                    }
+                    if (n == 0 && (inflater.needsInput() || inflater.needsDictionary())) break
+                    size += n
+                }
+                require(inflater.finished() && inflater.remaining == 0 && size <= MAX_DESTINATION) { "The invitation is damaged" }
+                return out.copyOf(size)
+            } finally {
+                inflater.end()
+            }
         }
     }
 }

@@ -81,4 +81,22 @@ class CoreTest {
         assertTrue(SamCodec.isTarget(b32))
         assertFalse(SamCodec.isB32("example.i2p"))
     }
+
+    @Test
+    fun base32RoundTrip() {
+        val random = java.util.Random(3)
+        for (size in 0..40) {
+            val data = ByteArray(size).also(random::nextBytes)
+            val text = Encoding.base32(data)
+            assertArrayEquals(data, Encoding.base32Decode(text))
+            assertArrayEquals(data, Encoding.base32Decode(text.uppercase()))
+        }
+        for (bad in listOf("a", "ab1", "8888", "ab")) {
+            try {
+                Encoding.base32Decode(bad)
+                org.junit.Assert.fail("Invalid Base32 accepted: $bad")
+            } catch (e: IllegalArgumentException) {
+            }
+        }
+    }
 }

@@ -2,6 +2,20 @@
 
 All four apps share one version number.
 
+## 1.0.1
+
+The first release with published APKs. Version 1.0.0 was tagged without them.
+
+### Everywhere
+- QR codes are drawn with sharp, pixel-aligned modules at every screen size instead of a scaled image.
+
+### Hush
+- Invitations are compact. The I2P destination inside is compressed and the code uses QR's alphanumeric mode, so the QR code shrinks from 93 to 49 modules across and scans quickly. Invitations made with 1.0.0 are not accepted; share a new one from **My invitation**.
+
+### Documentation
+- READMEs describe the current screens and settings.
+- Release instructions use the `~/i2p-android-development/i2p-android` checkout.
+
 ## 1.0.0
 
 The first release from the unified repository. Umbra, Hush, Veil and Shadowboard were rebuilt together around a shared core, a shared design system and a shared security model.

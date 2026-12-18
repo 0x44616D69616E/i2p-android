@@ -46,6 +46,25 @@ object Encoding {
         return out.toString()
     }
 
+    /** Decodes unpadded Base32 in either case. Rejects other characters and non-canonical trailing bits. */
+    fun base32Decode(text: String): ByteArray {
+        val out = java.io.ByteArrayOutputStream(text.length * 5 / 8)
+        var bits = 0
+        var acc = 0
+        for (c in text) {
+            val v = BASE32_ALPHABET.indexOf(c.lowercaseChar())
+            require(v >= 0) { "Invalid Base32 value" }
+            acc = ((acc shl 5) or v) and 0xfff
+            bits += 5
+            if (bits >= 8) {
+                bits -= 8
+                out.write((acc shr bits) and 0xff)
+            }
+        }
+        require(bits < 5 && (acc and ((1 shl bits) - 1)) == 0) { "Invalid Base32 value" }
+        return out.toByteArray()
+    }
+
     fun sha256(vararg parts: ByteArray): ByteArray {
         val digest = MessageDigest.getInstance("SHA-256")
         for (part in parts) digest.update(part)

@@ -5,7 +5,7 @@
 </div>
 
 <!-- downloads:start -->
-<p align="center"><a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.0/Umbra-v1.0.0.apk"><strong>Download Umbra v1.0.0</strong></a></p>
+<p align="center"><a href="https://github.com/0x44616D69616E/i2p-android/releases/download/v1.0.1/Umbra-v1.0.1.apk"><strong>Download Umbra v1.0.1</strong></a></p>
 <!-- downloads:end -->
 
 Umbra runs the [i2pd](https://i2pd.website) router on your phone and shares it with [Hush](../hush), [Veil](../veil) and [Shadowboard](../shadowboard). Its VPN guard keeps those apps off the ordinary internet, so they can only talk through I2P.
@@ -14,8 +14,8 @@ Umbra runs the [i2pd](https://i2pd.website) router on your phone and shares it w
 
 1. Install Umbra and the suite apps you want.
 2. Open Umbra, choose a **profile** (All apps, Hush, Veil, Shadowboard or Custom) and tap **Connect**. Accept Android's VPN request.
-3. For **Maximum** protection, turn on **Always-on VPN** and **Block connections without VPN** for Umbra. Umbra shows the button that opens the right system screen.
-4. Wait until the status reads **Ready**. Building the first tunnels takes a minute or two on a fresh install.
+3. For **Maximum** protection, turn on **Always-on VPN** and **Block connections without VPN** for Umbra. Umbra shows a button that opens the right system screen.
+4. Wait until the status reads **Protected**. Building the first tunnels takes a minute or two on a fresh install.
 
 ## Protection levels
 
@@ -29,10 +29,11 @@ Other apps lose internet under Maximum protection by design. Disconnect Umbra, o
 
 ## Settings
 
-- **Profile and protection** choose which interfaces run and which apps are guarded.
-- **Advanced router settings** expose i2pd's options: interfaces and ports, tunnel lengths and counts, transit, transports, reseeding, address book, outproxy and custom tunnels. Every value is validated before it is applied. **Post-quantum encryption** is on by default.
-- **Import or export** copies the configuration as text. The I2PControl password is never exported.
-- **Diagnostics** shows network statistics, a reachability check and the router log.
+- **Profile and protection** chooses which interfaces run and which apps are guarded.
+- **Advanced router settings** exposes i2pd's options: interfaces and ports, tunnel lengths and counts, transit, transports, reseeding, address book, outproxy and custom tunnels. Every value is validated before it is applied. **Post-quantum encryption** is on by default. Changes apply to the Custom profile.
+- **Import or export**, on the advanced settings screen, copies the configuration as text. The I2PControl password is never exported.
+- **Check reachability automatically** periodically confirms that tunnels reach the I2P network.
+- **Diagnostics** shows the VPN guard state, traffic, open interfaces and the router log.
 
 ## Privacy notes
 
